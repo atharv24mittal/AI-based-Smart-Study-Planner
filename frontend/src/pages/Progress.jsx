@@ -141,7 +141,7 @@ export default function Progress() {
 
         {/* INSIGHT */}
         <div className="mt-8 insight-box">
-          🚀 You're doing great! Keep consistency to maximize productivity.
+          You're doing great! Keep consistency to maximize productivity.
         </div>
       </div>
 

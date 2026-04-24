@@ -13,7 +13,7 @@ public class AIScheduler {
 
         List<String> schedule = new ArrayList<>();
 
-        // 🔥 Step 1: Filter pending tasks
+        // Step 1: Filter pending tasks
         List<Task> pendingTasks = new ArrayList<>();
         for (Task t : tasks) {
             if (t.getStatus().equalsIgnoreCase("Pending")) {
@@ -21,10 +21,10 @@ public class AIScheduler {
             }
         }
 
-        // 🔥 Step 2: Sort by deadline (earliest first)
+        // Step 2: Sort by deadline (earliest first)
         pendingTasks.sort(Comparator.comparing(Task::getDeadline));
 
-        // 🔥 Step 3: Generate time slots
+        // Step 3: Generate time slots
         LocalTime startTime = LocalTime.of(9, 0);
 
         for (Task task : pendingTasks) {
@@ -36,17 +36,17 @@ public class AIScheduler {
 
             schedule.add(slot);
 
-            // 🔥 Break after 5 tasks (avoid overload)
+            // Break after 5 tasks (avoid overload)
             if (schedule.size() == 5)
                 break;
 
-            // 🔥 Add break (30 min gap)
+            // Add break (30 min gap)
             startTime = endTime.plusMinutes(30);
         }
 
-        // 🔥 Step 4: Handle empty case
+        // Step 4: Handle empty case
         if (schedule.isEmpty()) {
-            schedule.add("No pending tasks — you're all caught up! 🎉");
+            schedule.add("No pending tasks — you're all caught up! ");
         }
 
         return schedule;

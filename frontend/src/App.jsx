@@ -9,7 +9,7 @@ import Progress from "./pages/Progress";
 import Notifications from "./pages/Notifications";
 
 import Navbar from "./components/Navbar";
-
+import Admin from "./pages/Admin";
 // 🔐 PROTECTED ROUTE
 function ProtectedRoute({ children }) {
   const user = localStorage.getItem("user");
@@ -59,6 +59,7 @@ function App() {
             </PublicRoute>
           }
         />
+        <Route path="/admin" element={<Admin />} />
 
         {/* PROTECTED */}
         <Route

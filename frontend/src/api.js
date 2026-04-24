@@ -8,7 +8,7 @@ const API = axios.create({
   },
 });
 
-// Optional: response/error interceptor (nice for viva 🔥)
+//response/error interceptor
 API.interceptors.response.use(
   (response) => response,
   (error) => {

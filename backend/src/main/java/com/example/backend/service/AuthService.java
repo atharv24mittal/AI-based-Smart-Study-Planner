@@ -2,16 +2,16 @@ package com.example.backend.service;
 
 import com.example.backend.model.User;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AuthService {
 
-    // 🔥 In-memory storage (acts like JSON DB)
-    private static List<User> users = new ArrayList<>();
+    // Use central DataStore (IMPORTANT)
+    private static List<User> users = DataStore.users;
 
-    // 🔐 REGISTER USER
+    // REGISTER USER
     public boolean register(User user) {
+
         // check if user already exists
         for (User u : users) {
             if (u.getEmail().equalsIgnoreCase(user.getEmail())) {
@@ -19,11 +19,14 @@ public class AuthService {
             }
         }
 
+        // assign unique ID
+        user.setId(System.currentTimeMillis());
+
         users.add(user);
         return true;
     }
 
-    // 🔐 LOGIN USER
+    // LOGIN USER
     public boolean login(User user) {
         for (User u : users) {
             if (u.getEmail().equalsIgnoreCase(user.getEmail()) &&
@@ -34,7 +37,7 @@ public class AuthService {
         return false;
     }
 
-    // 🔥 (Optional) Get all users (for debug/testing)
+    // GET ALL USERS (used by admin)
     public List<User> getAllUsers() {
         return users;
     }
